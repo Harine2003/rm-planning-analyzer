@@ -27,14 +27,15 @@ SAGE = "#5E8C6A"
 CLAY = "#C9C2B4"
 DEEP = "#8E1F12"
 
-PRIORITY_COLORS = {
-    "P1 Critical": SIGNAL, "P2 High": AMBER, "P3 Medium": OCHRE,
-    "P4 PO dependent": STEEL, "OK": SAGE, "No demand": CLAY,
+STATUS_COLORS = {
+    "Not covered": SIGNAL, "PO arrives late": AMBER, "Covered only if PR converted": OCHRE,
+    "Covered with PO": STEEL, "Covered by stock": SAGE, "No requirement": CLAY,
 }
 TCS_COLORS = {"Below TCS": SIGNAL, "Within TCS": SAGE, "Above TCS": STEEL, "No demand": CLAY}
+CHECK_COLORS = {"Late": SIGNAL, "On time": SAGE, "Early": STEEL, "Not needed in plan": CLAY}
 AGEING_COLORS = {
-    "Expired": DEEP, "0 to 30 days": SIGNAL, "1 to 3 months": AMBER,
-    "3 to 6 months": OCHRE, "Above 6 months": SAGE, "No expiry": CLAY,
+    "Expired": DEEP, "Revalidate": SIGNAL, "Prioritise": AMBER,
+    "Up to 6 months": OCHRE, "Above 6 months": SAGE, "No expiry": CLAY,
 }
 SLOB_COLORS = {"Non moving": DEEP, "Slow moving": AMBER}
 
@@ -139,7 +140,7 @@ h1, h2, h3 {{ font-family: var(--sans); letter-spacing: -0.01em; }}
   padding: 6px 12px; background: var(--surface); white-space: nowrap; }}
 
 /* Bento stats */
-.bento {{ display:grid; grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 30px; }}
+.bento {{ display:grid; grid-template-columns: 1.3fr repeat(5, 1fr); gap: 12px; margin-bottom: 30px; }}
 .card {{ background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px;
   display:flex; flex-direction:column; justify-content:space-between; min-height: 150px;
   transition: transform .25s ease, box-shadow .25s ease; }}
@@ -147,7 +148,7 @@ h1, h2, h3 {{ font-family: var(--sans); letter-spacing: -0.01em; }}
 .card.dark {{ background: var(--ink); color: #fff; border-color: var(--ink); }}
 .card .label {{ font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }}
 .card.dark .label {{ color: #A9A49A; }}
-.card .value {{ font-family: var(--serif); font-size: 46px; line-height: 1; margin: 12px 0 4px; letter-spacing: -0.02em; }}
+.card .value {{ font-family: var(--serif); font-size: 42px; line-height: 1; margin: 12px 0 4px; letter-spacing: -0.02em; }}
 .card .value small {{ font-family: var(--sans); font-size: 14px; color: var(--muted); margin-left: 4px; letter-spacing: 0; }}
 .card.dark .value small {{ color: #A9A49A; }}
 .card .note {{ font-size: 12px; color: var(--muted); margin-top: 10px; }}
@@ -167,7 +168,7 @@ h1, h2, h3 {{ font-family: var(--sans); letter-spacing: -0.01em; }}
 
 /* Action feed */
 .feed {{ display:flex; flex-direction:column; gap: 8px; }}
-.item {{ display:grid; grid-template-columns: 112px 1.4fr .8fr .8fr 1.8fr; gap: 14px; align-items:center;
+.item {{ display:grid; grid-template-columns: 138px 1.3fr .85fr .75fr 1.9fr; gap: 14px; align-items:center;
   background: var(--surface); border:1px solid var(--line); border-radius: 14px; padding: 13px 16px;
   transition: border-color .2s ease, transform .2s ease; }}
 .item:hover {{ border-color: var(--ink); transform: translateX(3px); }}
