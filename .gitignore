@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# Keep real company data out of the repo
+*.xlsx
+!data/sample_rm_data.xlsx
